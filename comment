@@ -1,0 +1,72 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+enum MenuOption { SERIES1 = 1, SERIES2, QUIT };
+
+double recursiveSeries1(int term, int n) {
+    if (term == 0) {
+        cout << "1";
+        return 1.0;
+    }
+    else {
+        cout << "+1/(" << term << "+" << term + 1 << ")";
+        return 1.0 / (term + term + 1) + recursiveSeries1(term - 1, n);
+    }
+}
+
+int recursiveSeries2(int term) {
+    if (term == 1) {
+        cout << "1";
+        return 1;
+    }
+    else {
+        cout << "(" << term << "*" << term << ")+";
+        return term * term + recursiveSeries2(term - 1);
+    }
+}
+int main() {
+    int choice;
+    do {
+        cout << "\n=== Recursive Series Menu ===\n";
+        cout << "1. Compute sum of series: 1+1/(1+2)+1/(2+3)+...+1/((n-1)+n)\n";
+        cout << "2. Compute sum of squares: (n*n)+(n-1)*(n-1)+...+1\n";
+        cout << "3. Quit\n";
+        cout << "Enter your choice (1-3): ";
+        cin >> choice;
+        MenuOption option = static_cast<MenuOption>(choice);
+        switch (option) {
+        case SERIES1: {
+            int n;
+            cout << "Enter number of terms (above 0): ";
+            cin >> n;
+            if (n <= 0) {
+                cout << "Error: Please enter a number greater than 0.\n";
+                break;
+            }
+            cout << "Series: ";
+            double total = recursiveSeries1(n - 1, n);
+            cout << "=" << fixed << setprecision(4) << total << endl;
+            break;
+        }
+        case SERIES2: {
+            int n;
+            cout << "Enter number of terms (above 0): ";
+            cin >> n;
+            if (n <= 0) {
+                cout << "Error: Please enter a number greater than 0.\n";
+                break;
+            }
+            cout << "Series: ";
+            int total = recursiveSeries2(n);
+            cout << "=" << total << endl;
+            break;
+        }
+        case QUIT:
+            cout << "Goodbye!\n";
+            break;
+        default:
+            cout << "Invalid choice. Please select 1, 2, or 3.\n";
+        }
+    } while (choice != QUIT);
+    return 0;
+}
